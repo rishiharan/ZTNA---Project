@@ -1,0 +1,13 @@
+{
+    "min_trust_score": 60,
+    "required_antivirus": true,
+    "allowed_os": ["Windows 10", "Ubuntu 22.04"],
+    "auto_block_on_suspicious": true
+  }
+  
+
+
+
+
+
+  

@@ -1,0 +1,118 @@
+{
+    "policies": [
+      {
+        "policy_id": "1",
+        "policy_name": "Allow access for device type PC",
+        "device_type": "PC",
+        "allowed_actions": ["access_network", "read_data"],
+        "enforcement_rules": [
+          {
+            "rule_id": "1",
+            "description": "Device must have up-to-date antivirus",
+            "condition": "antivirus_status == 'up_to_date'",
+            "action": "allow"
+          },
+          {
+            "rule_id": "2",
+            "description": "Device IP should not be from unauthorized range",
+            "condition": "ip_address NOT IN ['192.168.0.0/24', '10.0.0.0/16']",
+            "action": "deny"
+          }
+        ],
+        "time_constraints": {
+          "start_time": "08:00",
+          "end_time": "18:00",
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+        }
+      },
+      {
+        "policy_id": "2",
+        "policy_name": "Allow access for device type Phone",
+        "device_type": "Phone",
+        "allowed_actions": ["access_network", "view_data"],
+        "enforcement_rules": [
+          {
+            "rule_id": "1",
+            "description": "Device must have a strong password",
+            "condition": "password_strength >= 8",
+            "action": "allow"
+          },
+          {
+            "rule_id": "2",
+            "description": "Device location must be within defined region",
+            "condition": "location IN ['New York', 'San Francisco']",
+            "action": "deny"
+          }
+        ],
+        "time_constraints": {
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+        }
+      },
+      {
+        "policy_id": "3",
+        "policy_name": "Deny access for outdated browser versions",
+        "device_type": "PC",
+        "allowed_actions": ["none"],
+        "enforcement_rules": [
+          {
+            "rule_id": "1",
+            "description": "Browser version must be up-to-date",
+            "condition": "browser_version >= '89.0'",
+            "action": "deny"
+          }
+        ],
+        "time_constraints": {
+          "start_time": "00:00",
+          "end_time": "23:59",
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        }
+      },
+      {
+        "policy_id": "4",
+        "policy_name": "Allow access for admin users",
+        "device_type": "Any",
+        "allowed_actions": ["access_network", "modify_data"],
+        "enforcement_rules": [
+          {
+            "rule_id": "1",
+            "description": "User role must be 'admin'",
+            "condition": "user_role == 'admin'",
+            "action": "allow"
+          },
+          {
+            "rule_id": "2",
+            "description": "Device must be within corporate network",
+            "condition": "ip_address IN ['10.10.0.0/24']",
+            "action": "deny"
+          }
+        ],
+        "time_constraints": {
+          "start_time": "00:00",
+          "end_time": "23:59",
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+        }
+      },
+      {
+        "policy_id": "5",
+        "policy_name": "Limit access for non-corporate devices",
+        "device_type": "Any",
+        "allowed_actions": ["access_network"],
+        "enforcement_rules": [
+          {
+            "rule_id": "1",
+            "description": "Device must be registered in MDM system",
+            "condition": "device_status == 'registered'",
+            "action": "deny"
+          }
+        ],
+        "time_constraints": {
+          "start_time": "00:00",
+          "end_time": "23:59",
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+        }
+      }
+    ]
+  }
+  
